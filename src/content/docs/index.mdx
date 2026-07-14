@@ -1,0 +1,45 @@
+---
+title: Second Brain
+description: A personal knowledge base — AI agentic coding, product engineering, fitness, and music.
+template: splash
+hero:
+  tagline: Curated knowledge on the things I care about.
+  actions:
+    - text: AI Agentic Coding
+      link: /ai-agentic-coding/
+      icon: rocket
+    - text: Product Engineering
+      link: /product-engineering/
+      icon: puzzle
+      variant: minimal
+    - text: Fitness
+      link: /fitness/
+      icon: heart
+      variant: minimal
+    - text: Music
+      link: /music/
+      icon: seti:audio
+      variant: minimal
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Topics
+
+<CardGrid stagger>
+	<Card title="AI Agentic Coding" icon="rocket">
+		Workflows, setups, prompts, and field reports on agentic coding — with a
+		focus on Claude Code. [Browse →](/ai-agentic-coding/)
+	</Card>
+	<Card title="Product Engineering" icon="puzzle">
+		Building products as an engineer: discovery, delivery, technical
+		decision-making, and working with teams. [Browse →](/product-engineering/)
+	</Card>
+	<Card title="Fitness" icon="heart">
+		Training, recovery, nutrition — what works and why.
+		[Browse →](/fitness/)
+	</Card>
+	<Card title="Music" icon="seti:audio">
+		Theory, practice, gear, and listening notes. [Browse →](/music/)
+	</Card>
+</CardGrid>
