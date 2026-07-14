@@ -5,16 +5,10 @@ Topics: AI agentic coding, product engineering, fitness, music.
 
 ## Structure
 
-- Knowledge lives in `src/content/docs/<topic>/` as markdown files, one note per idea, kebab-case filenames.
-- Topics: `ai-agentic-coding/`, `product-engineering/`, `fitness/`, `music/`. Each has an `index.md` overview (`sidebar.order: 0`); the sidebar autogenerates from the folders (`astro.config.mjs`).
-- New notes follow `src/content/docs/reference-note-template.md`: frontmatter with `title` + `description`, a one-paragraph summary, key points, and a dated **Sources** section.
-- Adding a new topic = new folder + `index.md` + a sidebar entry in `astro.config.mjs`.
-
-## Knowledge conventions
-
-- Synthesize, don't paste. Notes capture what was learned; sources are linked with access dates.
-- Fast-moving topics (AI tooling) must date their claims — prefer "as of YYYY-MM" phrasing.
-- Skills that extend the knowledge base (e.g. `/ai-news`) live in `.claude/commands/`.
+- Knowledge lives in `src/content/docs/<topic>/` as markdown files. Topics: `ai-agentic-coding/`, `product-engineering/`, `fitness/`, `music/`; the sidebar autogenerates from the folders (`astro.config.mjs`).
+- Note-writing conventions are in the path-scoped rule `.claude/rules/notes.md` (loads when editing `src/content/docs/**`) and `src/content/docs/reference-note-template.md`.
+- Skills that extend the knowledge base (e.g. `/ai-news`) live in `.claude/skills/<name>/SKILL.md`.
+- A `PostToolUse` hook (`.claude/hooks/validate-note.sh`) validates note frontmatter on every edit under `src/content/docs/`.
 
 ## Development
 

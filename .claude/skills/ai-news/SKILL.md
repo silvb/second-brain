@@ -1,4 +1,5 @@
 ---
+name: ai-news
 description: Research the latest in AI agentic coding (Claude Code focus), pick a topic, get a deep dive
 allowed-tools: Agent, WebSearch, WebFetch, AskUserQuestion, Read
 ---
@@ -28,6 +29,8 @@ From the subagents' findings, pick the **3 strongest topics** (recent, substanti
 ## Phase 3 — Deep dive
 
 Launch **one subagent** (`model: "sonnet"`) to research the chosen topic in depth: fetch the primary sources, related discussion threads, and any linked repos/docs.
+
+Then do a quick sanity check of the info to make sure the subagent did not hallucinate anything.
 
 Then present a comprehensive deep dive **in the chat** (do not write files unless I ask):
 

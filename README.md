@@ -22,7 +22,7 @@ autogenerates from the topic folders.
 
 ## Skills
 
-Claude Code slash commands that extend the knowledge base live in `.claude/commands/`:
+Claude Code skills that extend the knowledge base live in `.claude/skills/`:
 
 - **`/ai-news`** — spawns research subagents to scan the latest in AI agentic
   coding (Claude Code focus), presents 3 topic headlines, then produces a
