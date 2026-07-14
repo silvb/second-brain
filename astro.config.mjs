@@ -7,6 +7,10 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'Second Brain',
+			customCss: ['./src/styles/dracula.css'],
+			expressiveCode: {
+				themes: ['dracula'],
+			},
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/silvb/second-brain' }],
 			sidebar: [
 				{

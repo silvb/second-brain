@@ -1,0 +1,52 @@
+/* Dracula theme for Starlight — https://draculatheme.com/contribute#color-palette */
+
+/* Dark mode (Starlight default theme) */
+:root,
+::backdrop {
+	/* Foreground #f8f8f2 → background #282a36 */
+	--sl-color-white: #f8f8f2;
+	--sl-color-gray-1: #e9ebf5;
+	--sl-color-gray-2: #c4c9e0;
+	--sl-color-gray-3: #8d99c4;
+	--sl-color-gray-4: #6272a4; /* comment */
+	--sl-color-gray-5: #44475a; /* current line / selection */
+	--sl-color-gray-6: #343746;
+	--sl-color-black: #282a36; /* background */
+
+	/* Purple #bd93f9 as accent */
+	--sl-color-accent-low: #3b3153;
+	--sl-color-accent: #bd93f9;
+	--sl-color-accent-high: #d9c2fc;
+
+	/* Semantic colors mapped to the Dracula palette */
+	--sl-color-green: #50fa7b;
+	--sl-color-orange: #ffb86c;
+	--sl-color-red: #ff5555;
+	--sl-color-blue: #8be9fd;
+	--sl-color-purple: #bd93f9;
+
+	/* Links in pink for the classic Dracula look */
+	--sl-color-text-accent: #bd93f9;
+}
+
+/* Selection matches the palette */
+::selection {
+	background-color: #44475a;
+}
+
+/* Light mode — purple-accented neutral companion (Dracula is dark-first) */
+:root[data-theme='light'],
+[data-theme='light'] ::backdrop {
+	--sl-color-white: #282a36;
+	--sl-color-gray-1: #343746;
+	--sl-color-gray-2: #44475a;
+	--sl-color-gray-3: #6272a4;
+	--sl-color-gray-4: #8d99c4;
+	--sl-color-gray-5: #d5d8e8;
+	--sl-color-gray-6: #f0f1f7;
+	--sl-color-black: #ffffff;
+
+	--sl-color-accent-low: #e6d9fc;
+	--sl-color-accent: #7c4dcc;
+	--sl-color-accent-high: #44337a;
+}
