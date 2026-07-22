@@ -61,10 +61,12 @@
 .sl-markdown-content li:has(> input[type='checkbox']),
 .sl-markdown-content li.task-list-item {
 	list-style: none;
-	padding-inline-start: 0;
+	/* Hanging indent: checkbox sits in the gutter, wrapped text aligns under the first line */
+	padding-inline-start: 1.6em;
 }
 
 .sl-markdown-content li > input[type='checkbox'] {
-	margin-inline-end: 0.5em;
+	margin-inline-start: -1.6em;
+	margin-inline-end: 0.6em;
 	vertical-align: middle;
 }
