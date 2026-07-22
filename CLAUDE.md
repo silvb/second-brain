@@ -20,7 +20,9 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
-Build check: `npm run build` (also validates content frontmatter).
+This project uses **pnpm** (see `packageManager` in `package.json`) and the Node version pinned in `.nvmrc` (`nvm use` to match; matches the Vercel deploy environment).
+
+Build check: `pnpm build` (also validates content frontmatter).
 
 ## Documentation
 

@@ -50,3 +50,21 @@
 	--sl-color-accent: #7c4dcc;
 	--sl-color-accent-high: #44337a;
 }
+
+/* Task lists (checklists): show the checkbox in place of the bullet */
+.sl-markdown-content ul:has(> li > input[type='checkbox']),
+.sl-markdown-content ul.contains-task-list {
+	list-style: none;
+	padding-inline-start: 0;
+}
+
+.sl-markdown-content li:has(> input[type='checkbox']),
+.sl-markdown-content li.task-list-item {
+	list-style: none;
+	padding-inline-start: 0;
+}
+
+.sl-markdown-content li > input[type='checkbox'] {
+	margin-inline-end: 0.5em;
+	vertical-align: middle;
+}

@@ -13,12 +13,15 @@ autogenerates from the topic folders.
 
 ## Commands
 
-| Command           | Action                                     |
-| :---------------- | :----------------------------------------- |
-| `npm install`     | Install dependencies                       |
-| `npm run dev`     | Start local dev server at `localhost:4321` |
-| `npm run build`   | Build the production site to `./dist/`     |
-| `npm run preview` | Preview the build locally                  |
+This project uses [pnpm](https://pnpm.io) and the Node version pinned in
+`.nvmrc` (run `nvm use` to match it).
+
+| Command            | Action                                     |
+| :----------------- | :----------------------------------------- |
+| `pnpm install`     | Install dependencies                       |
+| `pnpm dev`         | Start local dev server at `localhost:4321` |
+| `pnpm build`       | Build the production site to `./dist/`     |
+| `pnpm preview`     | Preview the build locally                  |
 
 ## Skills
 
