@@ -3,6 +3,12 @@ dist/
 # generated types
 .astro/
 
+# pipeline scratch — regenerated on every run.
+# The ledgers themselves (.pipeline/*.jsonl) are committed on purpose: the
+# verdict ledger is the product, not a build artifact.
+.pipeline/claims.json
+.pipeline/review-comment.md
+
 # dependencies
 node_modules/
 

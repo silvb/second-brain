@@ -1,0 +1,74 @@
+---
+/**
+ * Footer override: Starlight's own footer plus a provenance block.
+ *
+ * Two things worth being visible rather than buried in frontmatter:
+ *
+ *   `verified` — on a knowledge base about tooling that moves monthly, when a
+ *     human last confirmed an article is the second most useful thing on the
+ *     page after the article.
+ *   `generated` — being visibly honest about which articles started as agent
+ *     drafts is more interesting than hiding it, and it is the only claim on
+ *     this site a reader cannot check for themselves.
+ *
+ * Frontmatter is read the same way PageTitle.astro and Banner.astro read it.
+ */
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const { entry } = Astro.locals.starlightRoute;
+const { verified, generated, pins } = entry.data;
+
+const pinned = Object.entries(pins ?? {});
+const isSplash = entry.data.template === 'splash';
+---
+
+<Default><slot /></Default>
+
+{
+	!isSplash && (verified || generated) && (
+		<div class="provenance">
+			{verified && (
+				<p>
+					Last verified{' '}
+					<time datetime={new Date(verified).toISOString()}>
+						{new Date(verified).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}
+					</time>
+				</p>
+			)}
+
+			{generated && (
+				<p>First draft written by Claude Code, fact-checked and merged by a human.</p>
+			)}
+
+			{pinned.length > 0 && (
+				<p class="pins">
+					Accurate as of{' '}
+					{/* Kept on one line: newlines between the code element and the
+					    separator render as a space before the comma. */}
+					{pinned.map(([name, version], index) => (<>{index > 0 ? ', ' : ''}<code>{`${name} ${version}`}</code></>))}
+				</p>
+			)}
+		</div>
+	)
+}
+
+<style>
+	.provenance {
+		margin-top: 2rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--sl-color-gray-5);
+		font-size: var(--sl-text-xs);
+		color: var(--sl-color-gray-3);
+	}
+
+	.provenance p {
+		margin: 0.25rem 0;
+	}
+
+	.provenance code {
+		font-size: inherit;
+		background: var(--sl-color-gray-6);
+		padding: 0.1em 0.35em;
+		border-radius: 0.25em;
+	}
+</style>

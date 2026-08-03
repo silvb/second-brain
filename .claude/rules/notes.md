@@ -10,4 +10,4 @@ Conventions for knowledge notes (see also `src/content/docs/reference-note-templ
 - Synthesize, don't paste — capture what was learned; link raw material in a **Sources** section with access dates (`— accessed YYYY-MM-DD`).
 - Fast-moving topics (AI tooling) must date their claims — prefer "as of YYYY-MM" phrasing.
 - Topic `index.md` overview pages keep `sidebar.order: 0` and `sidebar.label: Overview`.
-- Adding a new topic = new folder + `index.md` + a sidebar entry in `astro.config.mjs`.
+- Scope is `ai-agentic-coding/` only. New topics are out of scope — the pipeline's checks and reviewers are built around this one folder.
