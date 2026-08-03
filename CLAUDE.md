@@ -42,21 +42,17 @@ Load-bearing rules, not preferences:
 Vale is a Go binary, not an npm package: `brew install vale`. Missing locally the check
 warns and skips; missing in CI it fails.
 
-### Where the reviewers run
+### The reviewers run locally, never in CI
 
-`pnpm review` locally is the primary path and needs no extra billing — it uses whatever
-`claude` is already logged in as. CI is a convenience that produces identical verdicts.
+`pnpm review` uses whatever `claude` is already logged in as. No API budget, no repo
+secrets, no CI credentials to rotate. This is a deliberate position: the reviewers and the
+human adjudicating them sit in the same place, so a verdict never waits on a round trip to
+be judged, and the ledger only ever changes through a working copy.
 
-For CI, authenticate with either:
+`.github/workflows/checks.yml` runs the deterministic checks only. It is a backstop for a
+push where `pnpm check` was skipped — it needs no secrets, never pushes, and never merges.
 
-- `CLAUDE_CODE_OAUTH_TOKEN` — run `claude setup-token`, store the result as a repo secret.
-  Billed against a Claude subscription, no Console credits. Shares the subscription's rate
-  limits with interactive use.
-- `ANTHROPIC_API_KEY` — Console API credits.
-
-With neither secret set, `.github/workflows/review.yml` skips the reviewers and still runs
-the deterministic checks. That is a supported mode, not a broken one: review locally, then
-`pnpm adjudicate`, then push.
+Do not add LLM reviewers to CI without revisiting this decision.
 
 ## Development
 

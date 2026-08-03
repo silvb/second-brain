@@ -12,7 +12,6 @@
     "check": "node scripts/check/index.mjs",
     "review": "node scripts/review.mjs",
     "adjudicate": "node scripts/adjudicate.mjs",
-    "ledger:pull": "node scripts/ledger-pull.mjs",
     "ledger:report": "node scripts/ledger-report.mjs"
   },
   "packageManager": "pnpm@11.9.0",

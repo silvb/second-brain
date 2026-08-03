@@ -8,7 +8,10 @@ product of this repo's review pipeline, not a build artifact.
 | `topics.jsonl` | `id` | the watcher and writer (M2) |
 | `verdicts.jsonl` | `vid` | `pnpm review` (agents) and `pnpm adjudicate` (human) |
 | `claims.json` | — | `pnpm check`; gitignored, regenerated every run |
-| `review-comment.md` | — | `pnpm review`; gitignored, regenerated every run |
+| `review-comment.md` | — | `pnpm review`; gitignored, regenerated every run — paste it on the PR |
+
+Everything here is written locally. The reviewers never run in CI, so there is no
+artifact to pull and no bot with write access to this directory.
 
 ## Rules
 

@@ -1,0 +1,74 @@
+name: checks
+
+# Deterministic checks only. The LLM reviewers run locally via `pnpm review` —
+# never here. That is a deliberate position, not a missing feature:
+#
+#   - No API budget or CI credentials to maintain.
+#   - The reviewers and the human adjudicating them sit in the same place, so a
+#     verdict never waits on a round trip to be judged.
+#   - The ledger only ever changes through a human's working copy.
+#
+# This job is the backstop for a push where `pnpm check` was skipped. It needs no
+# secrets, never pushes, and never merges.
+on:
+  pull_request:
+    paths:
+      - 'src/content/docs/**'
+      - 'scripts/**'
+      - 'styles/**'
+      - '.vale.ini'
+      - '.markdownlint-cli2.jsonc'
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: deterministic checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Install Vale
+        uses: errata-ai/vale-action@reviewdog
+        with:
+          version: 3.17.0
+          files: src/content/docs/ai-agentic-coding
+          fail_on_error: true
+          reporter: github-pr-check
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - run: pnpm test
+
+      # CI=true makes scripts/check/vale.mjs fail rather than skip if the binary
+      # is missing — a silently skipped style gate is worse than no gate.
+      - name: Run checks
+        run: pnpm check
+        env:
+          CI: true
+
+      - run: pnpm build
+
+      - name: Upload claim work list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: claims
+          path: .pipeline/claims.json
+          if-no-files-found: warn
