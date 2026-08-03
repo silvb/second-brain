@@ -1,6 +1,22 @@
 ---
 title: "Steering Claude Code: choosing between CLAUDE.md, rules, skills, subagents, and hooks"
 description: Anthropic's decision framework for Claude Code's seven customization layers — context cost vs. instruction authority — with one illustrative example per layer.
+verified: 2026-07-14
+sources:
+  - url: https://claude.com/blog/steering-claude-code-skills-hooks-rules-subagents-and-more
+    accessed: 2026-07-14
+  - url: https://code.claude.com/docs/en/memory
+    accessed: 2026-07-14
+  - url: https://code.claude.com/docs/en/skills
+    accessed: 2026-07-14
+  - url: https://code.claude.com/docs/en/hooks
+    accessed: 2026-07-14
+  - url: https://code.claude.com/docs/en/sub-agents
+    accessed: 2026-07-14
+  - url: https://dev.paczesny.pl/blog/en/how-to-setup-claude-code-hooks-skills
+    accessed: 2026-07-14
+  - url: https://www.buildthisnow.com/blog/tools/claude-code-skills-vs-subagents-vs-hooks
+    accessed: 2026-07-14
 ---
 
 Anthropic published a decision framework (June 2026) for Claude Code's seven

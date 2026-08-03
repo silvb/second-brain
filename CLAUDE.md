@@ -7,7 +7,7 @@ Topic: AI agentic coding, with a focus on Claude Code.
 
 - Knowledge lives in `src/content/docs/<topic>/` as markdown files. The only in-scope topic is `ai-agentic-coding/`; the sidebar autogenerates from the folder (`astro.config.mjs`). Product engineering, fitness, and music were pruned in the M1 scope narrowing — they remain in git history.
 - Note-writing conventions are in the path-scoped rule `.claude/rules/notes.md` (loads when editing `src/content/docs/**`) and `src/content/docs/reference-note-template.md`.
-- Skills that extend the knowledge base (e.g. `/ai-news`) live in `.claude/skills/<name>/SKILL.md`.
+- Skills that extend the knowledge base live in `.claude/skills/<name>/SKILL.md`. Three authoring skills share one tail: `/ai-news` (research → write), `/extend-article` (add to a correct article), `/update-article` (fix a wrong or stale one). That shared tail is `.claude/pipeline/article-pipeline.md` — a reference doc, not a skill. All three dispatch the `writer` agent (`.claude/agents/writer.md`).
 - A `PostToolUse` hook (`.claude/hooks/validate-note.sh`) validates note frontmatter on every edit under `src/content/docs/`.
 - Diagrams are Mermaid (` ```mermaid ` fences, rendered client-side by `astro-mermaid`) — text-based, diffable, and reviewable in a PR. Raster figures stay human-authored; an agent may leave a `<!-- FIGURE: ... -->` marker describing what it would draw.
 
@@ -17,9 +17,10 @@ The articles are the visible output; **the verdict ledger is the product**. It i
 dataset that shows which parts of an automated docs pipeline work and which are theatre.
 
 ```
-pnpm check        six deterministic checks; exits non-zero on any blocker
+pnpm check        seven deterministic checks; exits non-zero on any blocker
 pnpm review       checks, then the three reviewer subagents → .pipeline/verdicts.jsonl
 pnpm adjudicate   walk open verdicts, record whether the reviewer was right
+pnpm staleness    diff every article's `pins` against current upstream versions
 pnpm ledger:report  agreement rate per reviewer, per check, over time
 pnpm test         node:test suite for scripts/
 ```
@@ -38,6 +39,13 @@ Load-bearing rules, not preferences:
   `styles/voice.md` and is checked by the `voice` reviewer. Nothing goes in both.
 - The ledgers in `.pipeline/` are append-only. Updating a record means appending a new
   one; never rewrite a line. See `.pipeline/README.md`.
+- **`pins` are what make staleness a diff instead of a judgement call.** An article that
+  asserts an upstream version must pin it, or it is invisible to drift detection forever.
+  `scripts/check/frontmatter-rigour.mjs` blocks on this, and `.pipeline/pins.yaml` maps
+  each pin key to how its current version is resolved.
+- **Nothing auto-consumes `ledger:report`.** Reviewer pruning and writer conditioning are
+  manual, by choice — the writer stays uninfluenced by past verdicts. The cost is that the
+  loop only closes when you go looking, so the report has to stay readable at a glance.
 
 Vale is a Go binary, not an npm package: `brew install vale`. Missing locally the check
 warns and skips; missing in CI it fails.

@@ -1,6 +1,24 @@
 ---
 title: 10 Claude Code Skills Worth Installing
 description: Community-vetted Claude Code skills as of July 2026 — what each does, how to install it, and a usage example.
+verified: 2026-07-25
+sources:
+  - url: https://www.firecrawl.dev/blog/best-claude-code-skills
+    accessed: 2026-07-25
+  - url: https://news.ycombinator.com/item?id=47623101
+    accessed: 2026-07-25
+  - url: https://dev.to/composiodev/10-claude-skills-that-actually-changed-how-i-work-2b58
+    accessed: 2026-07-25
+  - url: https://www.developersdigest.tech/blog/best-claude-code-skills-2026
+    accessed: 2026-07-25
+  - url: https://github.com/anthropics/skills
+    accessed: 2026-07-25
+  - url: https://github.com/obra/superpowers
+    accessed: 2026-07-25
+  - url: https://github.com/mattpocock/skills
+    accessed: 2026-07-25
+  - url: https://www.aihero.dev/skills-handoff
+    accessed: 2026-07-25
 ---
 
 The skills ecosystem got crowded fast. As of 2026-07 the ones with real traction fall into

@@ -21,18 +21,30 @@ import * as links from './check-links.mjs';
 import * as vale from './vale.mjs';
 import * as claims from './check-claims.mjs';
 import * as illustration from './check-illustration.mjs';
+import * as rigour from './frontmatter-rigour.mjs';
 
-const CHECKS = [frontmatter, lint, links, vale, claims, illustration];
+// Order is load-bearing. Cheapest and most fundamental first — a schema
+// violation makes every later finding noise — and `rigour` runs after `claims`
+// because it consumes what `claims` detected rather than re-scanning.
+const CHECKS = [frontmatter, lint, links, vale, claims, illustration, rigour];
 
 const SEVERITY_ORDER = { block: 0, warn: 1, note: 2 };
 const LABEL = { block: 'BLOCK', warn: ' warn', note: ' note' };
 
+/**
+ * `context` is passed to every check and carries whatever earlier checks chose
+ * to publish. It exists so a check can build on another's work without either
+ * re-doing the scan or importing the other's internals — `check-claims` deposits
+ * its claim list, `frontmatter-rigour` reads it.
+ */
 export async function runChecks(files, options = {}) {
 	const findings = [];
+	const context = {};
 
 	for (const check of CHECKS) {
-		const result = await check.run(files, options);
+		const result = await check.run(files, options, context);
 		findings.push(...result.findings);
+		if (result.publish) Object.assign(context, result.publish);
 	}
 
 	return findings;

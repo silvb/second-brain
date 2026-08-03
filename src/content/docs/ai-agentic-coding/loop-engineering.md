@@ -1,6 +1,18 @@
 ---
 title: "Loop engineering: designing the loop around the model, not just the prompt"
 description: The discipline of engineering how an agent observes, verifies, recovers, and stops between steps — a four-level maturity ladder plus a concrete Claude Code checklist.
+verified: 2026-07-22
+sources:
+  - url: https://www.kirupa.chat/p/loop-engineering-explained-with-dirty
+    accessed: 2026-07-22
+  - url: https://www.langchain.com/blog/the-art-of-loop-engineering
+    accessed: 2026-07-22
+  - url: https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+    accessed: 2026-07-22
+  - url: https://www.kunalganglani.com/blog/loop-engineering-agent-loops
+    accessed: 2026-07-22
+  - url: https://code.claude.com/docs/en/best-practices
+    accessed: 2026-07-22
 ---
 
 Loop engineering is the design discipline that turns a one-shot model into a system

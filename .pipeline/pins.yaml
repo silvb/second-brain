@@ -1,0 +1,34 @@
+# Pin resolvers: how to find the *current* version of each thing an article pins.
+#
+# An article's frontmatter says which version its claims are true of; this says
+# what that version is now. The difference is drift — a diff, not a judgement
+# call, which is the entire reason `pins` exists.
+#
+# Strategies (see scripts/pins.mjs):
+#   npm             — latest published version of a package
+#   github-release  — tag_name of the latest release
+#   github-tag      — name of the most recent tag, for repos that don't cut releases
+#
+# GITHUB_TOKEN is used when set. Unauthenticated GitHub allows 60 requests/hour,
+# which is ample for a handful of pins. A key with no resolver here reports as
+# unresolved, never as drift.
+
+claude-code:
+  type: npm
+  package: '@anthropic-ai/claude-code'
+
+agent-skills-spec:
+  type: github-release
+  repo: anthropics/skills
+
+astro:
+  type: npm
+  package: astro
+
+starlight:
+  type: npm
+  package: '@astrojs/starlight'
+
+vale:
+  type: github-release
+  repo: errata-ai/vale

@@ -13,6 +13,8 @@
  *   pnpm ledger:report --json
  */
 
+import { pathToFileURL } from 'node:url';
+
 import { fold, readAll } from './ledger.mjs';
 import { articles, readNote, rel } from './check/markdown.mjs';
 
@@ -70,6 +72,40 @@ function table(title, groups) {
 	}
 }
 
+/**
+ * How the topic selection is doing.
+ *
+ * Every /ai-news run records all three candidates with a rank and marks one
+ * picked. If the top-ranked candidate is nearly always the one chosen, the
+ * ranking is doing real work; if the choice looks random against rank, the
+ * research phase is producing three interchangeable options and the ranking is
+ * decoration. This is the only measure of the selection step.
+ */
+export function topicSelection(topics) {
+	const runs = new Map();
+
+	for (const topic of topics.values()) {
+		if (!topic.status || topic.rank === undefined) continue;
+		const key = topic.run ?? topic.offered ?? 'unknown';
+		if (!runs.has(key)) runs.set(key, []);
+		runs.get(key).push(topic);
+	}
+
+	// A run only counts once a pick was made among ranked candidates.
+	const decided = [...runs.values()].filter((group) => group.some((t) => t.status === 'picked'));
+
+	const pickedRanks = decided
+		.map((group) => group.find((t) => t.status === 'picked')?.rank)
+		.filter((rank) => typeof rank === 'number');
+
+	return {
+		runs: decided.length,
+		tookTopRanked: pickedRanks.filter((rank) => rank === 1).length,
+		byRank: pickedRanks.reduce((acc, rank) => ({ ...acc, [rank]: (acc[rank] ?? 0) + 1 }), {}),
+		merged: [...topics.values()].filter((t) => t.status === 'merged').length,
+	};
+}
+
 function main() {
 	const json = process.argv.includes('--json');
 	const verdicts = [...fold(VERDICTS_PATH, 'vid').values()];
@@ -101,6 +137,7 @@ function main() {
 					runnerViolations: verdicts.filter((v) => v.runner_violations?.length).length,
 					proseOptOuts: proseOptOuts.map(rel),
 					topics: topics.size,
+					topicSelection: topicSelection(topics),
 					records: readAll(VERDICTS_PATH).length,
 				},
 				null,
@@ -141,9 +178,22 @@ function main() {
 			(proseOptOuts.length === 0 ? '' : `\n${proseOptOuts.map((f) => `  ${rel(f)}`).join('\n')}`),
 	);
 
+	const selection = topicSelection(topics);
+	if (selection.runs > 0) {
+		const pct = ((selection.tookTopRanked / selection.runs) * 100).toFixed(0);
+		console.log(
+			`\n${BOLD}Topic selection${RESET}  took the top-ranked candidate in ` +
+				`${selection.tookTopRanked}/${selection.runs} run(s) (${pct}%)`,
+		);
+		for (const [rank, count] of Object.entries(selection.byRank).sort()) {
+			console.log(`  rank ${rank}  ${'█'.repeat(count)} ${count}`);
+		}
+		console.log(`  ${DIM}${selection.merged} topic(s) merged${RESET}`);
+	}
+
 	if (overall.open > 0) {
 		console.log(`\n${DIM}${overall.open} verdict(s) still open — run \`pnpm adjudicate\`.${RESET}`);
 	}
 }
 
-main();
+if (import.meta.url === pathToFileURL(process.argv[1]).href) main();

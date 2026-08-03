@@ -1,0 +1,26 @@
+extends: existence
+message: "'%s' — vivid and blunt is the register, profanity is not. See styles/voice.md."
+level: error
+ignorecase: true
+# The decision is a word list, so it lives here rather than in voice.md. The
+# `voice` reviewer should never have to raise this.
+tokens:
+  - fuck\w*
+  - shit\w*
+  - bullshit
+  - crap\w*
+  - piss\w*
+  - dick
+  - dickhead
+  - bastard\w*
+  # Not `arse\w*` — that matches "arsenal". Vale anchors the start of a token,
+  # not the end.
+  - arse
+  - arsed
+  - arsehole\w*
+  - asshole\w*
+  - bollocks
+  - wank\w*
+  - twat\w*
+  - cunt\w*
+  - goddamn\w*

@@ -15,6 +15,12 @@ export default defineConfig({
 		starlight({
 			title: 'Second Brain',
 			customCss: ['./src/styles/dracula.css'],
+			components: {
+				// Adds the verified date and, on agent-drafted articles, a
+				// provenance line. Wraps Starlight's own footer rather than
+				// replacing it.
+				Footer: './src/components/Footer.astro',
+			},
 			expressiveCode: {
 				themes: ['dracula'],
 			},

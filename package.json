@@ -12,6 +12,7 @@
     "check": "node scripts/check/index.mjs",
     "review": "node scripts/review.mjs",
     "adjudicate": "node scripts/adjudicate.mjs",
+    "staleness": "node scripts/staleness.mjs",
     "ledger:report": "node scripts/ledger-report.mjs"
   },
   "packageManager": "pnpm@11.9.0",

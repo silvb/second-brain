@@ -119,5 +119,8 @@ export function run(files) {
 	mkdirSync(dirname(CLAIMS_PATH), { recursive: true });
 	writeFileSync(CLAIMS_PATH, `${JSON.stringify(claims, null, '\t')}\n`);
 
-	return { ok: true, findings, claims };
+	// `publish` hands the claim list to later checks via the shared context, so
+	// frontmatter-rigour can ask "does this article assert a version?" without
+	// re-scanning every file.
+	return { ok: true, findings, claims, publish: { claims } };
 }
