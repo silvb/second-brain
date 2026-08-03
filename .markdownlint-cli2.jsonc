@@ -1,0 +1,25 @@
+{
+	// Structural markdown only. Line length, sentence length, and word choice
+	// belong to Vale (.vale.ini); nothing is enforced in both places.
+	"config": {
+		"default": true,
+
+		// Notes start with frontmatter, not an H1 — Starlight renders the title.
+		"MD041": false,
+		// Vale owns sentence and line length.
+		"MD013": false,
+		// Duplicate headings are fine across different sections.
+		"MD024": { "siblings_only": true },
+		// Starlight components and <!-- FIGURE: --> markers are intentional HTML.
+		"MD033": false,
+		// Every fence must declare a language so syntax highlighting and the
+		// Mermaid detection in check-illustration both work.
+		"MD040": true,
+		// Emphasis-as-heading trips on the bolded lead-ins these notes use.
+		"MD036": false
+	},
+	// No `globs` on purpose: scope always comes from the files `pnpm check`
+	// passes in, so `pnpm check <one-file>` really does lint one file.
+	"ignores": ["node_modules/**", "dist/**"],
+	"outputFormatters": [["markdownlint-cli2-formatter-default"]]
+}

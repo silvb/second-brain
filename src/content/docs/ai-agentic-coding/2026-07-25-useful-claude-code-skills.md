@@ -32,24 +32,26 @@ Community read is roughly 60/40 positive. Praise: catches design mistakes before
 Criticism: over-engineered for small tasks, and it crowds the skill-listing budget — run `/doctor`
 after installing.
 
-```
+```bash
 npx skills add obra/superpowers
 ```
-```
+
+```text
 /brainstorm "add real-time collaboration to the note editor"
 ```
 
 ### 2. handoff — compress a session before you hit the wall
 
 From [mattpocock/skills](https://github.com/mattpocock/skills) (188k stars, "Skills for Real Engineers").
-Dumps the live session into a markdown doc you can feed to a fresh session or a different agent.
+Dumps the live session into a Markdown doc you can feed to a fresh session or a different agent.
 Solves the single most common daily annoyance: context runs out mid-task and the next session
 starts blind.
 
-```
+```bash
 npx skills add mattpocock/skills --skill handoff -g
 ```
-```
+
+```text
 /handoff wire the new frontmatter hook into CI
 ```
 
@@ -58,7 +60,7 @@ npx skills add mattpocock/skills --skill handoff -g
 Both compress a conversation, but they are not substitutes — they operate on different things.
 
 | | `/compact` | `handoff` |
-|---|---|---|
+| --- | --- | --- |
 | Output | Rewritten context, in-place | Markdown file in OS temp dir |
 | Session | Same one continues | Current session untouched; you start a fresh one |
 | Trigger | Manual **or automatic** at the context limit | Manual only (`disable-model-invocation: true`) |
@@ -82,10 +84,11 @@ Also mattpocock. Interviews you relentlessly about a plan until there's shared u
 Lighter-weight alternative to full Superpowers if you want the "think first" discipline without
 the whole spec/plan pipeline.
 
-```
+```bash
 npx skills add https://github.com/mattpocock/skills --skill grill-me
 ```
-```
+
+```text
 Grill me on this feature spec before I start building
 ```
 
@@ -98,7 +101,7 @@ Local-only vector storage, works across Claude Code, Codex, Cursor, OpenCode.
 Overlaps with Claude Code's own memory files — worth it when you work across many sessions on
 the same codebase and keep re-explaining decisions.
 
-```
+```bash
 npx claude-mem install
 ```
 
@@ -108,10 +111,11 @@ From [anthropics/skills](https://github.com/anthropics/skills) (164k stars), the
 most-cited single skill for output quality: pushes past default AI slop toward opinionated,
 production-grade interfaces. Give it an aesthetic direction, not just a component list.
 
-```
+```bash
 npx skills add https://github.com/anthropics/skills --skill frontend-design
 ```
-```
+
+```text
 Build a landing page for a productivity app. Typographic focus, dark editorial aesthetic.
 ```
 
@@ -121,10 +125,11 @@ Official Anthropic skill. Uses Playwright to actually exercise your running app 
 asserting the code "looks right". Consistently named the first official skill worth adding
 for anyone doing frontend work.
 
-```
+```bash
 npx skills add https://github.com/anthropics/skills --skill webapp-testing
 ```
-```
+
+```text
 Test the login flow at http://localhost:4321 with valid and invalid credentials
 ```
 
@@ -134,10 +139,11 @@ Official. Scaffolds, evaluates, and iterates on custom skills. The recurring adv
 roundup: once you notice yourself re-explaining the same workflow, stop installing other
 people's skills and write one.
 
-```
+```bash
 npx skills add https://github.com/anthropics/skills --skill skill-creator
 ```
-```
+
+```text
 Use skill-creator to build a skill for running database migrations safely
 ```
 
@@ -148,10 +154,11 @@ audits UI code against 100+ accessibility and UX rules; `react-best-practices` a
 rules; `composition-patterns` replaces boolean-prop hell with compound components. Also ships
 `react-native-skills`, `vercel-optimize`, and `deploy-to-vercel`.
 
-```
+```bash
 npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-guidelines
 ```
-```
+
+```text
 /web-design-guidelines src/components/**/*.tsx
 ```
 
@@ -161,10 +168,11 @@ npx skills add https://github.com/vercel-labs/agent-skills --skill web-design-gu
 an actual security firm's CodeQL and Semgrep workflows for vulnerability detection and audit,
 rather than an LLM eyeballing code and guessing.
 
-```
+```bash
 npx skills add trailofbits/skills
 ```
-```
+
+```text
 Run a security audit on the authentication module
 ```
 
@@ -174,10 +182,11 @@ Run a security audit on the authentication module
 web scraping, search, and browser automation instead of flaky ad-hoc fetching. The go-to when a
 task needs current external data — docs, changelogs, competitor pages.
 
-```
+```bash
 npx -y firecrawl-cli@latest init --all --browser
 ```
-```
+
+```text
 Scrape the Astro changelog and summarize the last 30 days into changelog-summary.md
 ```
 

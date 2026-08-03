@@ -1,0 +1,20 @@
+extends: substitution
+message: "Use '%s', not '%s'."
+level: error
+ignorecase: false
+# Casing for names we use constantly. Getting these wrong reads as carelessness
+# about the exact tools the whole knowledge base is about.
+swap:
+  '(?<![-/`\w])claude code\b': Claude Code
+  '(?<![-/`\w])Claude code\b': Claude Code
+  '(?<![-/`\w])claude Code\b': Claude Code
+  '(?<![-/`\w])github\b': GitHub
+  '(?<![-/`\w])Github\b': GitHub
+  '(?<![-/`\w])javascript\b': JavaScript
+  '(?<![-/`\w])Javascript\b': JavaScript
+  '(?<![-/`\w])typescript\b': TypeScript
+  '(?<![-/`\w])Typescript\b': TypeScript
+  '(?<![-/`\w])markdown\b': Markdown
+  '(?<![-/`\w])mermaid\b': Mermaid
+  '(?<![-/`\w])anthropic\b': Anthropic
+  '(?<![-/`\w])astro\b': Astro

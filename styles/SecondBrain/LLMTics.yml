@@ -1,0 +1,35 @@
+extends: existence
+message: "'%s' is an LLM tic — cut it or say the thing directly."
+level: error
+ignorecase: true
+tokens:
+  - delve[sd]? into
+  - delving into
+  - it'?s important to note
+  - it is important to note
+  - it'?s worth noting
+  - it is worth noting
+  - in today'?s fast-paced
+  - in the ever-evolving
+  - ever-changing landscape
+  - rich tapestry
+  - tapestry of
+  - seamlessly integrate
+  - seamless integration
+  - leverage the power of
+  - unlock the power of
+  - game.changer
+  - revolutioniz(e|es|ing)
+  - cutting-edge
+  - at the end of the day
+  - needless to say
+  - a testament to
+  - navigate the complexities
+  - embark on a journey
+  - dive deep into
+  - let'?s dive in
+  - in conclusion
+  - furthermore
+  - moreover
+  - firstly
+  - secondly
