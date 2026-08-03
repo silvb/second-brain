@@ -42,6 +42,22 @@ Load-bearing rules, not preferences:
 Vale is a Go binary, not an npm package: `brew install vale`. Missing locally the check
 warns and skips; missing in CI it fails.
 
+### Where the reviewers run
+
+`pnpm review` locally is the primary path and needs no extra billing — it uses whatever
+`claude` is already logged in as. CI is a convenience that produces identical verdicts.
+
+For CI, authenticate with either:
+
+- `CLAUDE_CODE_OAUTH_TOKEN` — run `claude setup-token`, store the result as a repo secret.
+  Billed against a Claude subscription, no Console credits. Shares the subscription's rate
+  limits with interactive use.
+- `ANTHROPIC_API_KEY` — Console API credits.
+
+With neither secret set, `.github/workflows/review.yml` skips the reviewers and still runs
+the deterministic checks. That is a supported mode, not a broken one: review locally, then
+`pnpm adjudicate`, then push.
+
 ## Development
 
 When starting the dev server, use background mode:

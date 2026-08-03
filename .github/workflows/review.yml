@@ -85,16 +85,39 @@ jobs:
       - name: Install Claude Code
         run: npm install -g @anthropic-ai/claude-code
 
-      # Requires the ANTHROPIC_API_KEY repository secret. Without it the
-      # reviewers cannot run; the checks job above still gates the PR.
+      # Two ways to authenticate, in preference order:
+      #
+      #   CLAUDE_CODE_OAUTH_TOKEN — from `claude setup-token`, billed against a
+      #     Claude subscription. No Console credits needed.
+      #   ANTHROPIC_API_KEY — Console API credits.
+      #
+      # With neither, the reviewers are skipped rather than failed. The
+      # deterministic checks above still gate the PR, and `pnpm review` run
+      # locally produces exactly the same verdicts — CI is a convenience here,
+      # not the only path.
+      - name: Check for credentials
+        id: auth
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || [ -n "$ANTHROPIC_API_KEY" ]; then
+            echo 'available=true' >> "$GITHUB_OUTPUT"
+          else
+            echo 'available=false' >> "$GITHUB_OUTPUT"
+            echo '::notice title=LLM reviewers skipped::No CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY secret. Run `pnpm review` locally, then `pnpm adjudicate`.'
+          fi
+
       - name: Run reviewers
+        if: steps.auth.outputs.available == 'true'
         run: pnpm review --pr ${{ github.event.pull_request.number }} --run gha-${{ github.run_id }}
         env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           CI: true
 
       - name: Upload verdicts
-        if: always()
+        if: always() && steps.auth.outputs.available == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: verdicts
@@ -102,7 +125,7 @@ jobs:
           if-no-files-found: warn
 
       - name: Post review comment
-        if: always()
+        if: always() && steps.auth.outputs.available == 'true'
         run: gh pr comment ${{ github.event.pull_request.number }} --body-file .pipeline/review-comment.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
